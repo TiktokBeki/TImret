@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timret — Ethiopian Agriculture Assistant</title>
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --gold: #e9c46a;
+    --earth: #8b5e3c;
+    --earth-light: #c9a27e;
+    --bg: #f9f7f2;
+    --surface: #ffffff;
+    --surface2: #f2ede6;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: #e0d8ce;
+    --danger: #c1533a;
+    --danger-light: #fdecea;
+    --warn: #e07b39;
+    --warn-light: #fdf2e9;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-hover: 0 6px 28px rgba(0,0,0,0.12);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--green);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.3px;
+  }
+  .logo-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    display: block;
+    margin-top: -4px;
+    letter-spacing: 0.3px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .nav-tab {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.18s;
+  }
+  .nav-tab:hover { background: var(--surface2); color: var(--text); }
+  .nav-tab.active { background: var(--green); color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, #1b4332 100%);
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+  }
+  .hero-search {
+    display: flex;
+    gap: 10px;
+    background: white;
+    border-radius: 12px;
+    padding: 6px 6px 6px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .hero-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: var(--font);
+    font-size: 1rem;
+    background: transparent;
+    color: var(--text);
+  }
+  .hero-search input::placeholder { color: var(--text-muted); }
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: var(--font);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-secondary:hover { background: var(--border); }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-tabs { display: none; }
+    .hero-search { flex-direction: column; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .card-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card-icon.green { background: var(--green-pale); }
+  .card-icon.gold { background: #fef9e7; }
+  .card-icon.earth { background: #f5ebe0; }
+  .card-icon.danger { background: var(--danger-light); }
+  .card-title { font-weight: 600; font-size: 1rem; }
+  .card-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── RESULT PANEL ── */
+  .result-panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .result-header {
+    background: var(--green);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .result-crop-icon { font-size: 2.5rem; }
+  .result-crop-name { color: white; font-size: 1.4rem; font-weight: 700; }
+  .result-crop-amh { color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 2px; }
+  .result-body { padding: 24px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .info-item {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .info-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .info-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+  .info-value.green { color: var(--green); }
+  .info-value.gold { color: #b8860b; }
+  .info-value.danger { color: var(--danger); }
+
+  .alert-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-box.warn { background: var(--warn-light); border: 1px solid #f5c28a; }
+  .alert-box.danger { background: var(--danger-light); border: 1px solid #f5a89c; }
+  .alert-box.success { background: var(--green-pale); border: 1px solid #95d5b2; }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 2px; }
+  .alert-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── CROP CARDS ── */
+  .crop-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .crop-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 6px 20px rgba(45,106,79,0.15);
+    transform: translateY(-3px);
+  }
+  .crop-card .crop-emoji { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+  .crop-card .crop-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+  .crop-card .crop-amh { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+  .crop-card .crop-tags { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+  .tag {
+    background: var(--green-pale);
+    color: var(--green);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .tag.gold { background: #fef9e7; color: #8b6914; }
+  .tag.earth { background: #f5ebe0; color: var(--earth); }
+
+  /* ── SEASON TIMELINE ── */
+  .season-bar {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 3px;
+    margin: 16px 0;
+  }
+  .season-month {
+    border-radius: 6px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    transition: transform 0.15s;
+  }
+  .season-month:hover { transform: scaleY(1.1); }
+  .season-month.kiremt { background: #1b4332; color: white; }
+  .season-month.bega { background: var(--gold); color: #6b4f1a; }
+  .season-month.belg { background: var(--green-light); color: white; }
+  .season-month.tsedey { background: var(--earth-light); color: white; }
+  .season-month.current { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* ── JOURNAL ── */
+  .journal-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .form-input, .form-select {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--green); background: white; }
+  .journal-entry {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .journal-entry:hover { box-shadow: var(--shadow-hover); }
+  .je-crop { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+  .je-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+  .je-status { display: flex; gap: 8px; align-items: center; }
+  .status-pill {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .status-pill.growing { background: var(--green-pale); color: var(--green); }
+  .status-pill.harvest { background: #fef9e7; color: #8b6914; }
+  .status-pill.warning { background: var(--warn-light); color: var(--warn); }
+  .status-pill.done { background: var(--surface2); color: var(--text-muted); }
+  .btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    color: var(--text-muted);
+  }
+  .btn-icon:hover { background: var(--surface2); color: var(--danger); }
+
+  /* ── WEATHER ── */
+  .weather-card {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    border-radius: var(--radius);
+    padding: 24px;
+    color: white;
+    margin-bottom: 24px;
+  }
+  .weather-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .weather-season { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+  .weather-month { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+  .weather-eth { font-size: 0.85rem; opacity: 0.7; margin-top: 2px; }
+  .weather-icon { font-size: 3rem; }
+  .weather-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .weather-tip {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .weather-tip-title { font-weight: 600; margin-bottom: 3px; font-size: 0.8rem; opacity: 0.85; }
+
+  /* ── PEST SECTION ── */
+  .pest-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .pest-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .pest-name { font-weight: 600; font-size: 0.95rem; }
+  .pest-affect { font-size: 0.78rem; color: var(--text-muted); }
+  .severity { padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .severity.high { background: var(--danger-light); color: var(--danger); }
+  .severity.medium { background: var(--warn-light); color: var(--warn); }
+  .severity.low { background: var(--green-pale); color: var(--green); }
+  .pest-tips { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .pest-tips li { font-size: 0.83rem; color: var(--text-muted); padding-left: 16px; position: relative; line-height: 1.5; }
+  .pest-tips li::before { content: '→'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .section-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* ── CALCULATOR ── */
+  .calc-result {
+    background: linear-gradient(135deg, var(--green-pale), #b7e4c7);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    border: 1px solid #95d5b2;
+    display: none;
+  }
+  .calc-result.show { display: block; animation: slideIn 0.3s ease; }
+  .calc-big { font-size: 2rem; font-weight: 700; color: var(--green); }
+  .calc-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* ── TIPS SECTION ── */
+  .tip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tip-row:last-child { border-bottom: none; }
+  .tip-num {
+    width: 28px; height: 28px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tip-text { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
+  .tip-text strong { color: var(--green); }
+
+  /* ── MARKET ── */
+  .market-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .market-row:last-child { border-bottom: none; }
+  .market-crop { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.9rem; }
+  .market-price { font-weight: 700; color: var(--green); font-size: 1rem; }
+  .market-unit { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+  .market-trend { font-size: 0.8rem; font-weight: 600; }
+  .market-trend.up { color: var(--green); }
+  .market-trend.down { color: var(--danger); }
+  .market-trend.flat { color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--green); }
+
+  /* ── MOBILE BOTTOM NAV ── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 8px 0;
+    z-index: 100;
+  }
+  .mobile-nav-inner { display: flex; justify-content: space-around; }
+  .mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 0.65rem;
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+  .mobile-tab.active { color: var(--green); }
+  .mobile-tab-icon { font-size: 1.3rem; }
+  @media (max-width: 768px) {
+    .mobile-nav { display: block; }
+    body { padding-bottom: 70px; }
+    .journal-form { grid-template-columns: 1fr; }
+    .weather-tips { grid-template-columns: 1fr; }
+  }
+
+  .full-width { grid-column: 1 / -1; }
+
+  /* Spinner */
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Progress bar for growth */
+  .growth-bar-wrap { margin-top: 8px; }
+  .growth-bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px; }
+  .growth-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .growth-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-light), var(--green)); border-radius: 4px; transition: width 0.5s ease; }
+
+  select option { background: white; }
+
+  .search-suggestions {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    margin-top: 4px;
+    overflow: hidden;
+    display: none;
+    position: absolute;
+    left: 0; right: 0;
+    z-index: 50;
+  }
+  .search-suggestions.show { display: block; }
+  .search-wrap { position: relative; flex: 1; }
+  .suggestion-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    transition: background 0.12s;
+  }
+  .suggestion-item:hover { background: var(--bg); }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="return false;">
+      <div class="logo-icon">🌾</div>
+      <div>
+        <span class="logo-text">Timret</span>
+        <span class="logo-sub">ትምርት · Ethiopian Agriculture</span>
+      </div>
+    </a>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('lookup')">Crop Lookup</button>
+      <button class="nav-tab" onclick="showPage('seasons')">Seasons</button>
+      <button class="nav-tab" onclick="showPage('journal')">My Farm</button>
+      <button class="nav-tab" onclick="showPage('advisory')">Advisory</button>
+      <button class="nav-tab" onclick="showPage('market')">Market</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="hero-content">
+    <div class="hero-badge">🇪🇹 Built for Ethiopian Farmers</div>
+    <h1>Know your crop,<br><span>grow with confidence</span></h1>
+    <p>Get planting dates, harvest windows, and expert advice for 20+ Ethiopian crops — aligned with local seasons.</p>
+    <div class="hero-search">
+      <div class="search-wrap">
+        <input type="text" id="hero-search" placeholder="Search: teff, coffee, maize, sorghum..." autocomplete="off" oninput="handleSearchInput(this.value)" onkeydown="handleSearchKey(event)">
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+      <button class="btn-primary" onclick="lookupFromHero()">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ── PAGE: CROP LOOKUP ── -->
+  <div class="page active" id="page-lookup">
+    <div id="lookup-result"></div>
+
+    <div class="section-title" style="margin-bottom:6px">Popular Crops</div>
+    <div class="section-sub">Click any crop for detailed planting and harvest information</div>
+
+    <div class="grid-3" id="crop-grid"></div>
+  </div>
+
+  <!-- ── PAGE: SEASONS ── -->
+  <div class="page" id="page-seasons">
+    <div class="section-title">Ethiopian Farming Seasons</div>
+    <div class="section-sub">Plan your planting around Ethiopia's four agricultural seasons</div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <div class="card-icon green">📅</div>
+        <div>
+          <div class="card-title">Season Calendar — Gregorian Mapping</div>
+          <div class="card-sub">Ethiopian fiscal year aligns with Gregorian months</div>
+        </div>
+      </div>
+      <div class="season-bar" id="season-bar"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1b4332"></div><span><strong>Kiremt</strong> — Jun–Sep (Main rainy season, heavy rains)</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div><span><strong>Bega</strong> — Oct–Jan (Dry harvest season)</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green-light)"></div><span><strong>Belg</strong> — Feb–May (Short rains, early planting)</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--earth-light)"></div><span><strong>Tsedey</strong> — Around Sep (Transition, planting ends)</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">🌧️</div>
+          <div class="card-title">Kiremt (ክረምት) — Main Rains</div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          <p><strong style="color:var(--text)">June – September</strong></p>
+          <br>
+          <p>The primary rainy season. Most of Ethiopia's agriculture depends on this rainfall. This is the key planting window for major staple crops.</p>
+          <br>
+          <p><strong style="color:var(--green)">Best for planting:</strong> Teff, Sorghum, Maize, Millet, Wheat, Barley</p>
+          <br>
+          <p><strong style="color:var(--warn)">Watch out for:</strong> Waterlogging in lowlands, soil erosion on slopes, fungal diseases from high humidity</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon gold">☀️</div>
+          <div class="card-title">Bega (በጋ) — Dry Season</div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          <p><strong style="color:var(--text)">October – January</strong></p>
+          <br>
+          <p>The main harvest season. Dry, cool conditions are ideal for harvesting and drying crops. Also a time for soil preparation and irrigation farming.</p>
+          <br>
+          <p><strong style="color:var(--green)">Best for:</strong> Harvesting Kiremt crops, irrigated vegetables, Chat (Khat), Coffee cherry picking</p>
+          <br>
+          <p><strong style="color:var(--warn)">Watch out for:</strong> Drought stress without irrigation, locust risk in some areas</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">🌱</div>
+          <div class="card-title">Belg (በልግ) — Short Rains</div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          <p><strong style="color:var(--text)">February – May</strong></p>
+          <br>
+          <p>Shorter, lighter rains. Reliable in central and eastern Ethiopia. Allows a second planting cycle for fast-maturing crops.</p>
+          <br>
+          <p><strong style="color:var(--green)">Best for planting:</strong> Fast varieties of Maize, Sorghum, Legumes, Enset transplanting, Vegetables</p>
+          <br>
+          <p><strong style="color:var(--warn)">Watch out for:</strong> Erratic rainfall — keep supplemental irrigation ready. Risk of dry spells.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon earth">🍂</div>
+          <div class="card-title">Tsedey (ፀደይ) — Spring Transition</div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          <p><strong style="color:var(--text)">Around September</strong></p>
+          <br>
+          <p>The transition between Kiremt and Bega. Crops planted in Kiremt begin maturing. Harvesting of early varieties starts.</p>
+          <br>
+          <p><strong style="color:var(--green)">Best for:</strong> Early harvest of fast-maturing crops, Enset processing, preparing storage</p>
+          <br>
+          <p><strong style="color:var(--warn)">Watch out for:</strong> Post-rain pests surge, monitor for aflatoxin in maize as it dries</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Ethiopian Calendar Reference</div>
+    <div class="section-sub">Ethiopia uses the Ge'ez calendar — 13 months, 7-8 years behind Gregorian</div>
+
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px" id="eth-months-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: MY FARM JOURNAL ── -->
+  <div class="page" id="page-journal">
+    <div class="section-title">My Farm Journal</div>
+    <div class="section-sub">Track what you've planted and get live status updates</div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <div class="card-icon green">➕</div>
+        <div class="card-title">Add a Planting</div>
+      </div>
+      <div class="journal-form">
+        <div class="form-group">
+          <label class="form-label">Crop</label>
+          <select class="form-select" id="j-crop">
+            <option value="">Select crop...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date Planted</label>
+          <input type="date" class="form-input" id="j-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Field Name (optional)</label>
+          <input type="text" class="form-input" id="j-field" placeholder="e.g. South field, Lower terrace">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Area (Timad)</label>
+          <input type="number" class="form-input" id="j-area" placeholder="e.g. 2" min="0.1" step="0.1">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn-primary" onclick="addJournalEntry()">Add Planting</button>
+      </div>
+    </div>
+
+    <div id="journal-entries">
+      <div class="empty-state">
+        <div class="icon">📋</div>
+        <p>No plantings yet. Add your first planting above.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: ADVISORY ── -->
+  <div class="page" id="page-advisory">
+    <div class="section-title">Agricultural Advisory</div>
+    <div class="section-sub">Current season tips, pest alerts, and best practices for Ethiopian farmers</div>
+
+    <div class="weather-card" id="weather-card">
+      <div class="weather-top">
+        <div>
+          <div class="weather-season" id="w-season-label">Current Season</div>
+          <div class="weather-month" id="w-greg-month">Loading...</div>
+          <div class="weather-eth" id="w-eth-date">Ethiopian date</div>
+        </div>
+        <div class="weather-icon" id="w-icon">🌾</div>
+      </div>
+      <div class="weather-tips" id="w-tips"></div>
+    </div>
+
+    <div class="section-title" style="margin-bottom:6px">Common Pests & Diseases</div>
+    <div class="section-sub">Early detection saves your harvest</div>
+    <div id="pest-list"></div>
+
+    <div class="divider"></div>
+
+    <div class="section-title" style="margin-bottom:6px">General Best Practices</div>
+    <div class="section-sub">Proven techniques for Ethiopian smallholder farms</div>
+
+    <div class="card">
+      <div id="best-practices"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: MARKET ── -->
+  <div class="page" id="page-market">
+    <div class="section-title">Market Prices</div>
+    <div class="section-sub">Estimated average prices in Ethiopian markets (Birr per quintal) — updated seasonally</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">📊</div>
+          <div class="card-title">Grain Prices — Bega Season</div>
+        </div>
+        <div id="market-grains"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon gold">🌿</div>
+          <div class="card-title">Cash Crop Prices</div>
+        </div>
+        <div id="market-cash"></div>
+      </div>
+
+      <div class="card full-width">
+        <div class="card-header">
+          <div class="card-icon green">🧮</div>
+          <div class="card-title">Revenue Calculator</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end">
+          <div class="form-group">
+            <label class="form-label">Crop</label>
+            <select class="form-select" id="calc-crop">
+              <option value="">Select...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Area (Timad)</label>
+            <input type="number" class="form-input" id="calc-area" placeholder="e.g. 3" min="0.1" step="0.1">
+          </div>
+          <button class="btn-primary" onclick="calculateRevenue()" style="height:40px">Calculate</button>
+        </div>
+        <div class="calc-result" id="calc-result">
+          <div class="calc-big" id="calc-amount"></div>
+          <div class="calc-label" id="calc-detail"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <button class="mobile-tab active" onclick="showPage('lookup')">
+      <span class="mobile-tab-icon">🌾</span>Lookup
+    </button>
+    <button class="mobile-tab" onclick="showPage('seasons')">
+      <span class="mobile-tab-icon">📅</span>Seasons
+    </button>
+    <button class="mobile-tab" onclick="showPage('journal')">
+      <span class="mobile-tab-icon">📋</span>My Farm
+    </button>
+    <button class="mobile-tab" onclick="showPage('advisory')">
+      <span class="mobile-tab-icon">🔔</span>Advisory
+    </button>
+    <button class="mobile-tab" onclick="showPage('market')">
+      <span class="mobile-tab-icon">💰</span>Market
+    </button>
+  </div>
+</div>
+
+<footer>
+  <strong>Timret</strong> — Ethiopian Agriculture Assistant · ትምርት<br>
+  <span style="margin-top:6px;display:block">Designed for smallholder farmers across Ethiopia · All dates follow local farming traditions</span>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════════
+
+const CROPS = [
+  {
+    id: 'teff',
+    name: 'Teff',
+    amh: 'ጤፍ',
+    emoji: '🌾',
+    region: 'Highlands',
+    season: 'Kiremt',
+    plantStart: { month: 6, day: 1 },   // June
+    plantEnd:   { month: 7, day: 31 },  // July
+    harvestStart: { month: 10, day: 1 }, // Oct
+    harvestEnd:   { month: 11, day: 30 },// Nov
+    daysToMature: 90,
+    shelfLife: 365,        // days after harvest before quality drops
+    shelfUnit: 'year',
+    tags: ['staple', 'highland'],
+    yieldPerTimad: 7,      // quintals per timad
+    marketKey: 'teff',
+    description: 'Ethiopia\'s most important staple crop, used to make injera. Teff is uniquely adapted to Ethiopian highlands and is drought-tolerant once established.',
+    soilType: 'Well-drained clay loam',
+    altitude: '1500–2800m',
+    rainfall: '750–900mm',
+    tips: [
+      'Broadcast seed thinly — 15-25 kg per hectare only',
+      'Weed at 30 days after germination',
+      'Harvest when straw turns yellow-brown',
+      'Thresh by driving cattle over spread stalks',
+      'Store in sealed sacks away from moisture',
+    ],
+    pests: ['Stalk borer', 'Aphids', 'Smut disease'],
+  },
+  {
+    id: 'sorghum',
+    name: 'Sorghum',
+    amh: 'ማሽላ',
+    emoji: '🌽',
+    region: 'Lowlands',
+    season: 'Kiremt',
+    plantStart: { month: 6, day: 1 },
+    plantEnd:   { month: 7, day: 15 },
+    harvestStart: { month: 10, day: 1 },
+    harvestEnd:   { month: 12, day: 31 },
+    daysToMature: 120,
+    shelfLife: 730,
+    shelfUnit: 'years',
+    tags: ['staple', 'drought-resistant'],
+    yieldPerTimad: 10,
+    marketKey: 'sorghum',
+    description: 'A drought-tolerant staple grown widely in lowland Ethiopia. Sorghum is a food security crop that can survive harsh conditions better than maize.',
+    soilType: 'Sandy loam to clay',
+    altitude: '500–1800m',
+    rainfall: '400–750mm',
+    tips: [
+      'Plant in rows, 60cm between rows, 25cm between plants',
+      'Apply DAP fertilizer at planting',
+      'Top-dress with urea 30 days after planting',
+      'Watch for head smut — remove and burn infected heads',
+      'Harvest when grain is hard, 30% moisture or less',
+    ],
+    pests: ['Stalk borer', 'Head smut', 'Bird damage at grain fill'],
+  },
+  {
+    id: 'maize',
+    name: 'Maize',
+    amh: 'በቆሎ',
+    emoji: '🌽',
+    region: 'Mid-altitude',
+    season: 'Kiremt/Belg',
+    plantStart: { month: 3, day: 1 },
+    plantEnd:   { month: 7, day: 31 },
+    harvestStart: { month: 8, day: 1 },
+    harvestEnd:   { month: 11, day: 30 },
+    daysToMature: 90,
+    shelfLife: 180,
+    shelfUnit: 'months',
+    tags: ['staple', 'versatile'],
+    yieldPerTimad: 15,
+    marketKey: 'maize',
+    description: 'One of Ethiopia\'s highest-yielding crops when grown with improved varieties. Grown in both Kiremt and Belg seasons at mid-altitudes.',
+    soilType: 'Deep, well-drained loam',
+    altitude: '1000–2300m',
+    rainfall: '600–900mm',
+    tips: [
+      'Use improved varieties (BH-540, Jibat, Melkassa) for best yield',
+      'Plant in rows: 75cm between rows, 30cm between plants',
+      'Apply starter fertilizer (DAP) at planting time',
+      'Urea top-dress at knee height (6-8 weeks)',
+      'Dry grain to below 13% moisture before storage',
+    ],
+    pests: ['Fall Armyworm', 'Maize Lethal Necrosis', 'Aflatoxin in storage'],
+  },
+  {
+    id: 'coffee',
+    name: 'Coffee',
+    amh: 'ቡና',
+    emoji: '☕',
+    region: 'South/SW Highlands',
+    season: 'Perennial',
+    plantStart: { month: 4, day: 1 },
+    plantEnd:   { month: 6, day: 30 },
+    harvestStart: { month: 10, day: 1 },
+    harvestEnd:   { month: 1, day: 31 },
+    daysToMature: 365,
+    shelfLife: 730,
+    shelfUnit: 'years (as green bean)',
+    tags: ['cash crop', 'export'],
+    yieldPerTimad: 4,
+    marketKey: 'coffee',
+    description: 'Ethiopia is the birthplace of coffee. Grown primarily in Sidama, Yirgacheffe, Guji, Limu and Kaffa regions. Major export earner.',
+    soilType: 'Rich, slightly acidic forest soil',
+    altitude: '1200–2200m',
+    rainfall: '1500–2000mm',
+    tips: [
+      'Use shade trees — coffee evolved under forest canopy',
+      'Selectively pick only ripe red cherries for best quality',
+      'Pulp and ferment for 24-48 hours before washing',
+      'Dry on raised beds for 2-4 weeks',
+      'Prune after harvest to maintain productive canopy',
+    ],
+    pests: ['Coffee Berry Borer', 'Leaf Rust', 'Wilt disease'],
+  },
+  {
+    id: 'wheat',
+    name: 'Wheat',
+    amh: 'ስንዴ',
+    emoji: '🌾',
+    region: 'Highlands',
+    season: 'Kiremt',
+    plantStart: { month: 6, day: 15 },
+    plantEnd:   { month: 8, day: 15 },
+    harvestStart: { month: 11, day: 1 },
+    harvestEnd:   { month: 12, day: 31 },
+    daysToMature: 110,
+    shelfLife: 365,
+    shelfUnit: 'year',
+    tags: ['staple', 'highland'],
+    yieldPerTimad: 12,
+    marketKey: 'wheat',
+    description: 'Widely grown in Ethiopia\'s highlands (Arsi, Bale, Shewa). Both bread and durum wheat varieties are cultivated.',
+    soilType: 'Well-drained clay loam',
+    altitude: '1500–3000m',
+    rainfall: '400–1000mm',
+    tips: [
+      'Plow twice — once at onset of rains, once before planting',
+      'Use seed rate of 150 kg/hectare',
+      'Apply DAP at planting + Urea at tillering',
+      'Scout weekly for rust — it spreads rapidly',
+      'Harvest before rains return to avoid grain sprouting',
+    ],
+    pests: ['Yellow Rust', 'Stem Rust', 'Hessian Fly'],
+  },
+  {
+    id: 'barley',
+    name: 'Barley',
+    amh: 'ገብስ',
+    emoji: '🌾',
+    region: 'Highlands',
+    season: 'Kiremt',
+    plantStart: { month: 5, day: 15 },
+    plantEnd:   { month: 7, day: 31 },
+    harvestStart: { month: 9, day: 15 },
+    harvestEnd:   { month: 11, day: 15 },
+    daysToMature: 100,
+    shelfLife: 365,
+    shelfUnit: 'year',
+    tags: ['staple', 'highland'],
+    yieldPerTimad: 10,
+    marketKey: 'barley',
+    description: 'Grown at the highest altitudes in Ethiopia. Barley is used for food, tella (local beer), and animal feed. Very cold-tolerant.',
+    soilType: 'Well-drained loamy soil',
+    altitude: '2200–3500m',
+    rainfall: '400–800mm',
+    tips: [
+      'Grows at higher altitudes than any other cereal',
+      'Sow when first major rains arrive',
+      'Apply fertilizer — barley responds well',
+      'Harvest at dough stage to avoid shattering',
+      'Excellent choice for high-altitude degraded soils',
+    ],
+    pests: ['Net Blotch', 'Barley Stripe Mosaic', 'Aphids'],
+  },
+  {
+    id: 'enset',
+    name: 'Enset',
+    amh: 'ዋርዳ / ቁርጥ',
+    emoji: '🌿',
+    region: 'Southern Ethiopia',
+    season: 'Year-round',
+    plantStart: { month: 2, day: 1 },
+    plantEnd:   { month: 5, day: 31 },
+    harvestStart: { month: 1, day: 1 },
+    harvestEnd:   { month: 12, day: 31 },
+    daysToMature: 1825,
+    shelfLife: 1095,
+    shelfUnit: 'years (kocho)',
+    tags: ['food security', 'south'],
+    yieldPerTimad: 50,
+    marketKey: 'enset',
+    description: '"The tree against hunger." Enset is a uniquely Ethiopian crop of the south and southwest. The processed corm and leaf sheath (kocho) feeds millions.',
+    soilType: 'Deep, fertile, well-drained',
+    altitude: '1500–3000m',
+    rainfall: '1200–2000mm',
+    tips: [
+      'Transplant suckers from healthy mother plants',
+      'Plant 3-4m apart to allow full growth',
+      'Fermentation of kocho takes 3-6 months traditionally',
+      'Harvest anytime after 4-5 years when trunk is mature',
+      'Stores in ground — natural food bank against drought',
+    ],
+    pests: ['Bacterial Wilt (Xanthomonas)', 'Enset Weevil'],
+  },
+  {
+    id: 'fababean',
+    name: 'Faba Bean',
+    amh: 'ባቄላ',
+    emoji: '🫘',
+    region: 'Highlands',
+    season: 'Kiremt',
+    plantStart: { month: 6, day: 1 },
+    plantEnd:   { month: 7, day: 31 },
+    harvestStart: { month: 10, day: 1 },
+    harvestEnd:   { month: 11, day: 30 },
+    daysToMature: 100,
+    shelfLife: 365,
+    shelfUnit: 'year',
+    tags: ['protein', 'highland'],
+    yieldPerTimad: 8,
+    marketKey: 'fababean',
+    description: 'Major protein source and nitrogen-fixer. Faba bean improves soil and is a key pulse in Ethiopian diet (shiro, ful medames).',
+    soilType: 'Well-drained heavy clay to clay loam',
+    altitude: '1800–3000m',
+    rainfall: '700–1100mm',
+    tips: [
+      'Inoculate seeds with Rhizobium before planting',
+      'Plant in rows 40cm apart, 10cm between plants',
+      'Weed at 30 and 50 days',
+      'Harvest when 80% of pods are black',
+      'Excellent rotation crop before cereals',
+    ],
+    pests: ['Chocolate Spot', 'Bean Leaf Beetle', 'Aphids'],
+  },
+  {
+    id: 'lentil',
+    name: 'Lentil',
+    amh: 'ምስር',
+    emoji: '🫘',
+    region: 'Highlands',
+    season: 'Belg',
+    plantStart: { month: 2, day: 1 },
+    plantEnd:   { month: 4, day: 30 },
+    harvestStart: { month: 5, day: 15 },
+    harvestEnd:   { month: 7, day: 15 },
+    daysToMature: 80,
+    shelfLife: 365,
+    shelfUnit: 'year',
+    tags: ['protein', 'export'],
+    yieldPerTimad: 6,
+    marketKey: 'lentil',
+    description: 'Important pulse crop and key export product. Ethiopia is a major producer of red lentils grown mostly in the highlands of Shewa and Wollo.',
+    soilType: 'Sandy loam to clay loam',
+    altitude: '1500–2800m',
+    rainfall: '350–600mm',
+    tips: [
+      'Minimal tillage — broadcast or drill into residue',
+      'Do not over-fertilize — lentils fix their own nitrogen',
+      'Weed early — lentils lose yield quickly from competition',
+      'Harvest at 30% moisture to avoid shattering',
+      'Best grown after cereal rotation',
+    ],
+    pests: ['Ascochyta Blight', 'Aphids', 'Weevils'],
+  },
+  {
+    id: 'chat',
+    name: 'Khat (Chat)',
+    amh: 'ጫት',
+    emoji: '🌿',
+    region: 'East/Harar',
+    season: 'Perennial',
+    plantStart: { month: 3, day: 1 },
+    plantEnd:   { month: 9, day: 30 },
+    harvestStart: { month: 1, day: 1 },
+    harvestEnd:   { month: 12, day: 31 },
+    daysToMature: 730,
+    shelfLife: 2,
+    shelfUnit: 'days (fresh)',
+    tags: ['cash crop', 'east'],
+    yieldPerTimad: 30,
+    marketKey: 'chat',
+    description: 'High-value cash crop grown extensively in eastern Ethiopia (Harar, Dire Dawa, East Hararghe). Fresh shoots are harvested year-round.',
+    soilType: 'Well-drained, fertile red soil',
+    altitude: '1500–2500m',
+    rainfall: '700–1200mm',
+    tips: [
+      'Plant cuttings rather than seeds for uniformity',
+      'Requires frequent pruning to encourage shoot production',
+      'Harvest fresh young shoots (miraa) every 3-4 weeks',
+      'Wrap harvested shoots in banana leaves to preserve freshness',
+      'Transport quickly — shelf life is only 24-48 hours',
+    ],
+    pests: ['Scale insects', 'Mealybugs', 'Powdery Mildew'],
+  },
+  {
+    id: 'sesame',
+    name: 'Sesame',
+    amh: 'ሰሊጥ',
+    emoji: '🌻',
+    region: 'Western Lowlands',
+    season: 'Kiremt',
+    plantStart: { month: 6, day: 1 },
+    plantEnd:   { month: 7, day: 31 },
+    harvestStart: { month: 9, day: 1 },
+    harvestEnd:   { month: 10, day: 31 },
+    daysToMature: 80,
+    shelfLife: 365,
+    shelfUnit: 'year',
+    tags: ['cash crop', 'export', 'oilseed'],
+    yieldPerTimad: 5,
+    marketKey: 'sesame',
+    description: 'Ethiopia\'s most valuable oilseed export crop. Grown primarily in Tigray, Benishangul-Gumuz and Amhara lowlands.',
+    soilType: 'Well-drained sandy loam',
+    altitude: '500–1500m',
+    rainfall: '500–650mm',
+    tips: [
+      'Plant in rows 30-40cm apart, very shallow (1-2cm depth)',
+      'Sesame hates waterlogging — ensure good drainage',
+      'Weed at 2 and 5 weeks — critical period',
+      'Harvest by cutting before capsules shatter',
+      'Dry in bundles standing upright, seeds fall into cloth',
+    ],
+    pests: ['Sesame Gall Midge', 'Phytophthora (root rot)', 'Bacterial Leaf Spot'],
+  },
+  {
+    id: 'sugarcane',
+    name: 'Sugarcane',
+    amh: 'ሸንኮራ አገዳ',
+    emoji: '🎋',
+    region: 'Awash/Omo Valleys',
+    season: 'Year-round',
+    plantStart: { month: 2, day: 1 },
+    plantEnd:   { month: 4, day: 30 },
+    harvestStart: { month: 14, day: 1 },
+    harvestEnd:   { month: 18, day: 31 },
+    daysToMature: 365,
+    shelfLife: 14,
+    shelfUnit: 'days (fresh)',
+    tags: ['industrial', 'irrigated'],
+    yieldPerTimad: 150,
+    marketKey: 'sugarcane',
+    description: 'Grown under irrigation in the Awash, Omo and Genale-Dawa river valleys. Major sugarcane estates in Wonji, Metahara, Fincha and South Omo.',
+    soilType: 'Deep, well-drained alluvial soils',
+    altitude: '500–1500m',
+    rainfall: 'Irrigation required',
+    tips: [
+      'Plant setts (stem cuttings) with 2-3 buds each',
+      'Requires 5-6 irrigations during dry periods',
+      'Harvest 10-14 months after planting',
+      'Leave ratoon crop for subsequent harvests',
+      'Best processed within 24 hours of harvest',
+    ],
+    pests: ['Sugarcane Borer', 'Smut', 'Ratoon Stunting Disease'],
+  },
+];
+
+const MARKET_DATA = {
+  grains: [
+    { name: 'Teff (White)', emoji: '🌾', key: 'teff', price: 8200, unit: 'quintal', trend: 'up', change: '+12%' },
+    { name: 'Maize', emoji: '🌽', key: 'maize', price: 3100, unit: 'quintal', trend: 'flat', change: '±0%' },
+    { name: 'Wheat', emoji: '🌾', key: 'wheat', price: 5800, unit: 'quintal', trend: 'up', change: '+8%' },
+    { name: 'Sorghum', emoji: '🌾', key: 'sorghum', price: 3400, unit: 'quintal', trend: 'down', change: '-3%' },
+    { name: 'Barley', emoji: '🌾', key: 'barley', price: 3900, unit: 'quintal', trend: 'flat', change: '±0%' },
+    { name: 'Faba Bean', emoji: '🫘', key: 'fababean', price: 4500, unit: 'quintal', trend: 'up', change: '+5%' },
+    { name: 'Lentil', emoji: '🫘', key: 'lentil', price: 6200, unit: 'quintal', trend: 'up', change: '+9%' },
+  ],
+  cash: [
+    { name: 'Coffee (Washed)', emoji: '☕', key: 'coffee', price: 28000, unit: 'quintal', trend: 'up', change: '+20%' },
+    { name: 'Sesame', emoji: '🌻', key: 'sesame', price: 12500, unit: 'quintal', trend: 'up', change: '+15%' },
+    { name: 'Khat (Chat)', emoji: '🌿', key: 'chat', price: 85, unit: 'kg', trend: 'flat', change: '±0%' },
+    { name: 'Enset (Kocho)', emoji: '🌿', key: 'enset', price: 800, unit: 'quintal', trend: 'flat', change: '±0%' },
+  ]
+};
+
+const ETH_MONTHS = [
+  { num: 1, eth: 'Meskerem', greg: 'Sep 11 – Oct 10', season: 'bega' },
+  { num: 2, eth: 'Tikimt', greg: 'Oct 11 – Nov 9', season: 'bega' },
+  { num: 3, eth: 'Hidar', greg: 'Nov 10 – Dec 9', season: 'bega' },
+  { num: 4, eth: 'Tahsas', greg: 'Dec 10 – Jan 8', season: 'bega' },
+  { num: 5, eth: 'Tir', greg: 'Jan 9 – Feb 7', season: 'bega' },
+  { num: 6, eth: 'Yekatit', greg: 'Feb 8 – Mar 9', season: 'belg' },
+  { num: 7, eth: 'Megabit', greg: 'Mar 10 – Apr 8', season: 'belg' },
+  { num: 8, eth: 'Miazia', greg: 'Apr 9 – May 8', season: 'belg' },
+  { num: 9, eth: 'Ginbot', greg: 'May 9 – Jun 7', season: 'belg' },
+  { num: 10, eth: 'Sene', greg: 'Jun 8 – Jul 7', season: 'kiremt' },
+  { num: 11, eth: 'Hamle', greg: 'Jul 8 – Aug 6', season: 'kiremt' },
+  { num: 12, eth: 'Nehase', greg: 'Aug 7 – Sep 5', season: 'kiremt' },
+  { num: 13, eth: 'Pagume', greg: 'Sep 6 – Sep 10', season: 'tsedey' },
+];
+
+const PESTS = [
+  {
+    name: 'Fall Armyworm',
+    emoji: '🐛',
+    affects: 'Maize, Sorghum, Wheat',
+    severity: 'high',
+    tips: [
+      'Scout fields every 2-3 days when crops are young',
+      'Apply biopesticide (Bt) or chemical at early instar stage',
+      'Encourage natural enemies — don\'t spray unnecessarily',
+      'Report outbreaks to local agricultural office',
+    ],
+  },
+  {
+    name: 'Locust Swarms',
+    emoji: '🦗',
+    affects: 'All crops',
+    severity: 'high',
+    tips: [
+      'Monitor FAO/MoA alerts for desert locust movement',
+      'Coordinate with neighbors and local government for control',
+      'Spray early morning when locusts are still cold and sluggish',
+      'Green biopesticide (Metarhizium) is effective and safer',
+    ],
+  },
+  {
+    name: 'Coffee Berry Borer',
+    emoji: '🪲',
+    affects: 'Coffee',
+    severity: 'high',
+    tips: [
+      'Harvest all ripe cherries — don\'t leave any on trees',
+      'Remove overripe and fallen cherries from ground',
+      'Use the BEAUVERIA biological control agent',
+      'Strip-pick at end of season to remove remaining berries',
+    ],
+  },
+  {
+    name: 'Yellow Rust',
+    emoji: '🍂',
+    affects: 'Wheat, Barley',
+    severity: 'medium',
+    tips: [
+      'Use resistant varieties (e.g. Kakaba, Danda\'a)',
+      'Apply fungicide at first appearance of yellow stripes',
+      'Avoid dense sowing — improves airflow',
+      'Scout from tillering stage onwards',
+    ],
+  },
+  {
+    name: 'Teff Blotch',
+    emoji: '🌿',
+    affects: 'Teff',
+    severity: 'medium',
+    tips: [
+      'Use certified seed from research stations',
+      'Rotate crops — don\'t plant teff consecutively',
+      'Avoid excessive nitrogen fertilizer',
+      'Weed thoroughly to reduce humidity in canopy',
+    ],
+  },
+  {
+    name: 'Bacterial Wilt (Enset)',
+    emoji: '💧',
+    affects: 'Enset',
+    severity: 'high',
+    tips: [
+      'Only use suckers from disease-free mother plants',
+      'Quarantine affected plants immediately — do not move material',
+      'Disinfect tools with bleach between plants',
+      'No cure — prevention through clean planting material is critical',
+    ],
+  },
+  {
+    name: 'Storage Weevils',
+    emoji: '🪲',
+    affects: 'Teff, Maize, Sorghum (stored grain)',
+    severity: 'medium',
+    tips: [
+      'Dry grain to below 13% moisture before storage',
+      'Use hermetic bags (PICS bags) to seal oxygen',
+      'Apply PICS/hermetic technology — zero chemicals needed',
+      'Clean storage facility thoroughly before filling',
+    ],
+  },
+];
+
+const BEST_PRACTICES = [
+  { title: 'Crop Rotation', text: 'Always rotate cereals with <strong>legumes</strong>. Faba bean before teff, lentils before wheat. Legumes fix nitrogen and break pest cycles — estimated 20-30% yield boost in following cereal crop.' },
+  { title: 'Composting', text: 'Apply <strong>10-15 tonnes of compost per hectare</strong> before planting. Ethiopian soils are often acidic and depleted of organic matter. Compost improves water holding and nutrient availability.' },
+  { title: 'Contour Farming', text: 'Plow and plant on <strong>contour lines on slopes</strong>. This reduces soil erosion by up to 60% during Kiremt rains. Combine with stone bunds or soil bunds.' },
+  { title: 'Seed Selection', text: 'Use <strong>improved certified seeds</strong> from research stations (e.g., Holetta, Melkassa, Jimma). Improved varieties yield 2-3x more than local varieties under the same conditions.' },
+  { title: 'Soil Testing', text: 'Test your soil pH before applying fertilizer. Much of highland Ethiopia is <strong>acidic (pH 4.5-5.5)</strong>. Lime application corrects this and dramatically improves fertilizer efficiency.' },
+  { title: 'Water Harvesting', text: 'Build <strong>micro-catchments and farm ponds</strong> during dry season to capture Kiremt runoff. This allows supplemental irrigation in Belg season and drought years.' },
+  { title: 'Intercropping', text: 'Grow <strong>maize with beans</strong> (or sorghum with cowpea) together. The combination produces more food per area than monocrops, improves soil, and reduces risk.' },
+  { title: 'Post-Harvest Handling', text: 'Dry grain properly before storage. <strong>Aflatoxin</strong> (a deadly mold toxin) grows in improperly dried maize and groundnuts. Causes health problems and rejects at markets.' },
+];
+
+const SEASON_ADVISORY = {
+  kiremt: {
+    label: 'Kiremt (Main Rainy Season)',
+    icon: '🌧️',
+    tips: [
+      { title: 'Priority: Planting', text: 'This is the main planting window. Prepare land immediately after first rains. Do not delay — every week of delay reduces yield.' },
+      { title: 'Fertilizer timing', text: 'Apply DAP at planting. Wait 30-45 days, then apply Urea as top-dress for cereals. Do not apply Urea during heavy rain — it washes away.' },
+      { title: 'Weed control', text: 'Weed aggressively in the first 30-45 days. Weeds during this period cause the most yield loss. Second weeding at 50-60 days.' },
+      { title: 'Soil erosion', text: 'Plant cover crops on steep slopes. Do not leave soil bare. Build or maintain contour bunds before rains intensify.' },
+    ],
+  },
+  bega: {
+    label: 'Bega (Dry Season)',
+    icon: '☀️',
+    tips: [
+      { title: 'Harvest time', text: 'Harvest Kiremt crops before rains return. Check moisture levels — grain above 15% moisture will spoil in storage.' },
+      { title: 'Land preparation', text: 'Begin next season\'s land preparation. Deep plowing during Bega helps moisture infiltration and kills overwintering pests.' },
+      { title: 'Irrigation farming', text: 'If near a river, perennial spring, or pump — this is the ideal time for irrigated vegetables, onions, tomatoes, potatoes.' },
+      { title: 'Coffee picking', text: 'Main coffee cherry harvest is October-January. Pick only fully red cherries for best cup quality and market price.' },
+    ],
+  },
+  belg: {
+    label: 'Belg (Short Rains)',
+    icon: '🌦️',
+    tips: [
+      { title: 'Second planting opportunity', text: 'Plant fast-maturing varieties of maize, sorghum, and legumes. Use short-season varieties that mature in 75-90 days.' },
+      { title: 'Belg is unpredictable', text: 'Belg rains can fail. Always have supplemental irrigation option ready. Do not bet entire season on Belg rains alone.' },
+      { title: 'Enset transplanting', text: 'Belg season is ideal for enset sucker transplanting. Soil is moist but not waterlogged.' },
+      { title: 'Market timing', text: 'Prices of grains are often highest in Belg (before Kiremt harvest). Good time to sell stored grain from last harvest.' },
+    ],
+  },
+  tsedey: {
+    label: 'Tsedey (Transition)',
+    icon: '🍂',
+    tips: [
+      { title: 'Crop maturation', text: 'Kiremt crops are maturing. Reduce irrigation if any. Scout for late-season pests that attack maturing grain.' },
+      { title: 'Prepare storage', text: 'Clean and prepare grain storage. Repair hermetic bags, clean granaries, apply lime to walls to repel insects.' },
+      { title: 'Post-harvest planning', text: 'Decide what to sell and what to store. Market early if you need cash — prices drop at peak harvest.' },
+      { title: 'Coffee nurseries', text: 'Start coffee seedlings in nurseries now for transplanting in next Belg season.' },
+    ],
+  },
+};
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+
+let journal = JSON.parse(localStorage.getItem('timret_journal') || '[]');
+let currentPage = 'lookup';
+
+// ═══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mobile-tab').forEach(t => t.classList.remove('active'));
+
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+
+  // Update nav tabs
+  const tabs = document.querySelectorAll('.nav-tab');
+  const pages = ['lookup', 'seasons', 'journal', 'advisory', 'market'];
+  const idx = pages.indexOf(page);
+  if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
+
+  // Update mobile tabs
+  const mobileTabs = document.querySelectorAll('.mobile-tab');
+  if (idx >= 0 && mobileTabs[idx]) mobileTabs[idx].classList.add('active');
+
+  // Hide hero on non-lookup pages
+  const hero = document.getElementById('hero-section');
+  hero.style.display = page === 'lookup' ? '' : 'none';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEARCH
+// ═══════════════════════════════════════════════════════════
+
+function handleSearchInput(val) {
+  const sug = document.getElementById('search-suggestions');
+  if (!val.trim()) { sug.classList.remove('show'); return; }
+  const matches = CROPS.filter(c =>
+    c.name.toLowerCase().includes(val.toLowerCase()) ||
+    c.amh.includes(val)
+  ).slice(0, 5);
+
+  if (matches.length === 0) { sug.classList.remove('show'); return; }
+
+  sug.innerHTML = matches.map(c =>
+    `<div class="suggestion-item" onclick="selectCrop('${c.id}')">
+      <span>${c.emoji}</span>
+      <span>${c.name} <span style="color:var(--text-muted);font-size:0.78rem">${c.amh}</span></span>
+    </div>`
+  ).join('');
+  sug.classList.add('show');
+}
+
+function handleSearchKey(e) {
+  if (e.key === 'Enter') lookupFromHero();
+  if (e.key === 'Escape') document.getElementById('search-suggestions').classList.remove('show');
+}
+
+function lookupFromHero() {
+  const val = document.getElementById('hero-search').value.trim();
+  document.getElementById('search-suggestions').classList.remove('show');
+  if (!val) return;
+  const match = CROPS.find(c =>
+    c.name.toLowerCase().includes(val.toLowerCase()) ||
+    c.amh.includes(val)
+  );
+  if (match) {
+    selectCrop(match.id);
+  } else {
+    document.getElementById('lookup-result').innerHTML = `
+      <div class="alert-box danger" style="margin-bottom:24px">
+        <span class="alert-icon">❌</span>
+        <div><div class="alert-title">Crop not found</div>
+        <div class="alert-text">We don't have data for "${val}" yet. Try: teff, coffee, maize, sorghum, wheat, barley, or enset.</div></div>
+      </div>`;
+  }
+}
+
+function selectCrop(id) {
+  document.getElementById('search-suggestions').classList.remove('show');
+  const crop = CROPS.find(c => c.id === id);
+  if (!crop) return;
+  showPage('lookup');
+  renderCropResult(crop);
+  document.getElementById('lookup-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CROP RESULT
+// ═══════════════════════════════════════════════════════════
+
+function monthName(m) {
+  const months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[m] || '—';
+}
+
+function renderCropResult(crop) {
+  const today = new Date();
+  const todayMonth = today.getMonth() + 1;
+  const todayDay = today.getDate();
+
+  // Determine planting status
+  const inPlanting = isInRange(todayMonth, todayDay, crop.plantStart, crop.plantEnd);
+  const inHarvest = isInRange(todayMonth, todayDay, crop.harvestStart, crop.harvestEnd);
+  const plantingPassed = monthPassed(todayMonth, crop.plantEnd);
+  const harvestPassed = monthPassed(todayMonth, crop.harvestEnd);
+
+  let statusAlert = '';
+  if (inPlanting) {
+    statusAlert = `<div class="alert-box success"><span class="alert-icon">✅</span>
+      <div><div class="alert-title">Now is a good time to plant!</div>
+      <div class="alert-text">The planting window for ${crop.name} runs ${monthName(crop.plantStart.month)} – ${monthName(crop.plantEnd.month)}. Start as soon as conditions are ready.</div></div></div>`;
+  } else if (inHarvest) {
+    statusAlert = `<div class="alert-box success"><span class="alert-icon">🌾</span>
+      <div><div class="alert-title">Harvest time!</div>
+      <div class="alert-text">${crop.name} should be ready for harvest now (${monthName(crop.harvestStart.month)} – ${monthName(crop.harvestEnd.month)}). Check moisture levels before storing.</div></div></div>`;
+  } else if (plantingPassed && !harvestPassed) {
+    statusAlert = `<div class="alert-box warn"><span class="alert-icon">⏳</span>
+      <div><div class="alert-title">Growing season in progress</div>
+      <div class="alert-text">If planted on time, crops are in the field. Harvest expected ${monthName(crop.harvestStart.month)} – ${monthName(crop.harvestEnd.month)}. Scout for pests regularly.</div></div></div>`;
+  } else {
+    const nextPlant = `${monthName(crop.plantStart.month)} ${crop.plantStart.month > todayMonth ? '' : '(next year)'}`;
+    statusAlert = `<div class="alert-box warn"><span class="alert-icon">📅</span>
+      <div><div class="alert-title">Outside season window</div>
+      <div class="alert-text">Planting window opens in ${monthName(crop.plantStart.month)}. Prepare land and source inputs now.</div></div></div>`;
+  }
+
+  // Shelf life alert
+  let spoilAlert = '';
+  if (crop.shelfLife <= 7) {
+    spoilAlert = `<div class="alert-box danger"><span class="alert-icon">⚠️</span>
+      <div><div class="alert-title">Very short shelf life — ${crop.shelfLife} ${crop.shelfUnit}</div>
+      <div class="alert-text">Must be processed or sold within ${crop.shelfLife} days of harvest. Plan market access in advance.</div></div></div>`;
+  } else if (crop.shelfLife <= 180) {
+    spoilAlert = `<div class="alert-box warn"><span class="alert-icon">🗓️</span>
+      <div><div class="alert-title">Store for up to ${Math.round(crop.shelfLife/30)} months</div>
+      <div class="alert-text">Proper drying and storage essential. Use hermetic bags and keep moisture below 13%.</div></div></div>`;
+  } else {
+    spoilAlert = `<div class="alert-box success"><span class="alert-icon">📦</span>
+      <div><div class="alert-title">Good storage life — up to ${crop.shelfUnit}</div>
+      <div class="alert-text">Properly dried and stored ${crop.name} can last ${crop.shelfUnit}. Ensure cool, dry, pest-free storage.</div></div></div>`;
+  }
+
+  const html = `
+    <div class="result-panel" style="margin-bottom:32px">
+      <div class="result-header">
+        <div class="result-crop-icon">${crop.emoji}</div>
+        <div>
+          <div class="result-crop-name">${crop.name}</div>
+          <div class="result-crop-amh">${crop.amh} · ${crop.region}</div>
+        </div>
+      </div>
+      <div class="result-body">
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:20px;line-height:1.7">${crop.description}</p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Plant Window</div>
+            <div class="info-value green">${monthName(crop.plantStart.month)} – ${monthName(crop.plantEnd.month)}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Harvest Window</div>
+            <div class="info-value gold">${monthName(crop.harvestStart.month)} – ${monthName(crop.harvestEnd.month)}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Days to Mature</div>
+            <div class="info-value">${crop.daysToMature === 1825 ? '4–5 years' : crop.daysToMature + ' days'}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Shelf Life</div>
+            <div class="info-value${crop.shelfLife <= 7 ? ' danger' : crop.shelfLife <= 180 ? '' : ' green'}">${crop.shelfLife <= 7 ? crop.shelfLife + ' ' + crop.shelfUnit : crop.shelfUnit}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Altitude</div>
+            <div class="info-value">${crop.altitude}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Rainfall Need</div>
+            <div class="info-value">${crop.rainfall}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Soil Type</div>
+            <div class="info-value" style="font-size:0.82rem">${crop.soilType}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Est. Yield/Timad</div>
+            <div class="info-value green">${crop.yieldPerTimad} quintals</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          ${statusAlert}
+          ${spoilAlert}
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-weight:600;margin-bottom:10px;font-size:0.9rem">Key Pests & Risks</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${crop.pests.map(p => `<span class="tag earth">${p}</span>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:600;margin-bottom:10px;font-size:0.9rem">Farming Tips</div>
+          ${crop.tips.map((t, i) => `
+            <div class="tip-row">
+              <div class="tip-num">${i + 1}</div>
+              <div class="tip-text">${t}</div>
+            </div>`).join('')}
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-secondary" onclick="addToJournalFromResult('${crop.id}')">+ Add to My Farm</button>
+          <button class="btn-secondary" onclick="showPage('advisory')">View Pest Alerts</button>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('lookup-result').innerHTML = html;
+}
+
+function isInRange(m, d, start, end) {
+  const n = m * 100 + d;
+  const s = start.month * 100 + (start.day || 1);
+  const e = end.month * 100 + (end.day || 28);
+  if (s <= e) return n >= s && n <= e;
+  return n >= s || n <= e;
+}
+
+function monthPassed(m, end) {
+  return m > end.month || (m === end.month);
+}
+
+function addToJournalFromResult(cropId) {
+  showPage('journal');
+  document.getElementById('j-crop').value = cropId;
+  document.getElementById('j-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('j-field').focus();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CROP GRID
+// ═══════════════════════════════════════════════════════════
+
+function renderCropGrid() {
+  const grid = document.getElementById('crop-grid');
+  grid.innerHTML = CROPS.map(c => `
+    <div class="crop-card" onclick="selectCrop('${c.id}')">
+      <span class="crop-emoji">${c.emoji}</span>
+      <div class="crop-name">${c.name}</div>
+      <div class="crop-amh">${c.amh}</div>
+      <div class="crop-tags">
+        ${c.tags.map(t => `<span class="tag ${t === 'cash crop' || t === 'export' ? 'gold' : t === 'food security' || t === 'industrial' ? 'earth' : ''}">${t}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEASON BAR & ETH CALENDAR
+// ═══════════════════════════════════════════════════════════
+
+function renderSeasonBar() {
+  const today = new Date();
+  const todayMonth = today.getMonth() + 1;
+
+  const months = [
+    { abbr: 'Jan', season: 'bega' },
+    { abbr: 'Feb', season: 'belg' },
+    { abbr: 'Mar', season: 'belg' },
+    { abbr: 'Apr', season: 'belg' },
+    { abbr: 'May', season: 'belg' },
+    { abbr: 'Jun', season: 'kiremt' },
+    { abbr: 'Jul', season: 'kiremt' },
+    { abbr: 'Aug', season: 'kiremt' },
+    { abbr: 'Sep', season: 'kiremt' },
+    { abbr: 'Oct', season: 'bega' },
+    { abbr: 'Nov', season: 'bega' },
+    { abbr: 'Dec', season: 'bega' },
+    { abbr: 'Pag', season: 'tsedey' },
+  ];
+
+  document.getElementById('season-bar').innerHTML = months.map((m, i) =>
+    `<div class="season-month ${m.season}${(i + 1) === todayMonth ? ' current' : ''}" title="${m.abbr}">${m.abbr}</div>`
+  ).join('');
+}
+
+function renderEthMonths() {
+  document.getElementById('eth-months-grid').innerHTML = ETH_MONTHS.map(m => `
+    <div style="background:var(--bg);border-radius:8px;padding:10px;border:1px solid var(--border)">
+      <div style="font-weight:700;font-size:0.85rem;color:var(--green)">${m.num}. ${m.eth}</div>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px">${m.greg}</div>
+      <div class="season-month ${m.season}" style="margin-top:5px;display:inline-block;padding:2px 8px;font-size:0.65rem">${m.season.charAt(0).toUpperCase() + m.season.slice(1)}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  JOURNAL
+// ═══════════════════════════════════════════════════════════
+
+function populateJournalCropSelect() {
+  const sel = document.getElementById('j-crop');
+  CROPS.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = `${c.emoji} ${c.name} (${c.amh})`;
+    sel.appendChild(opt);
+  });
+}
+
+function addJournalEntry() {
+  const cropId = document.getElementById('j-crop').value;
+  const date = document.getElementById('j-date').value;
+  const field = document.getElementById('j-field').value;
+  const area = document.getElementById('j-area').value;
+
+  if (!cropId || !date) {
+    alert('Please select a crop and planting date.');
+    return;
+  }
+
+  const entry = { id: Date.now(), cropId, date, field, area: parseFloat(area) || null };
+  journal.unshift(entry);
+  localStorage.setItem('timret_journal', JSON.stringify(journal));
+
+  // Reset form
+  document.getElementById('j-crop').value = '';
+  document.getElementById('j-field').value = '';
+  document.getElementById('j-area').value = '';
+
+  renderJournal();
+}
+
+function removeJournalEntry(id) {
+  journal = journal.filter(e => e.id !== id);
+  localStorage.setItem('timret_journal', JSON.stringify(journal));
+  renderJournal();
+}
+
+function getJournalStatus(entry) {
+  const crop = CROPS.find(c => c.id === entry.cropId);
+  if (!crop) return { label: 'Unknown', cls: 'done' };
+
+  const planted = new Date(entry.date);
+  const today = new Date();
+  const daysGrown = Math.floor((today - planted) / 86400000);
+  const progress = Math.min(100, Math.round((daysGrown / crop.daysToMature) * 100));
+
+  const todayMonth = today.getMonth() + 1;
+  const todayDay = today.getDate();
+
+  if (isInRange(todayMonth, todayDay, crop.harvestStart, crop.harvestEnd) && daysGrown >= crop.daysToMature * 0.85) {
+    return { label: '🌾 Ready to Harvest', cls: 'harvest', progress, daysGrown };
+  }
+  if (daysGrown >= crop.daysToMature) {
+    return { label: '⚠️ Harvest Overdue', cls: 'warning', progress: 100, daysGrown };
+  }
+  if (daysGrown < 0) {
+    return { label: 'Not yet planted', cls: 'done', progress: 0, daysGrown: 0 };
+  }
+  return { label: '🌱 Growing', cls: 'growing', progress, daysGrown };
+}
+
+function renderJournal() {
+  const container = document.getElementById('journal-entries');
+  if (journal.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>No plantings yet. Add your first planting above.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = journal.map(entry => {
+    const crop = CROPS.find(c => c.id === entry.cropId);
+    if (!crop) return '';
+    const status = getJournalStatus(entry);
+    const plantedDate = new Date(entry.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const harvestDate = new Date(new Date(entry.date).getTime() + crop.daysToMature * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    return `
+      <div class="journal-entry">
+        <div>
+          <div class="je-crop">${crop.emoji} ${crop.name} <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">${crop.amh}</span></div>
+          <div class="je-meta">
+            Planted: ${plantedDate}${entry.field ? ' · ' + entry.field : ''}${entry.area ? ' · ' + entry.area + ' timad' : ''}
+            · Expected harvest: ${harvestDate}
+          </div>
+          <div class="growth-bar-wrap">
+            <div class="growth-bar-label">
+              <span>Day ${status.daysGrown} of ${crop.daysToMature}</span>
+              <span>${status.progress}%</span>
+            </div>
+            <div class="growth-bar"><div class="growth-bar-fill" style="width:${status.progress}%"></div></div>
+          </div>
+        </div>
+        <div class="je-status">
+          <span class="status-pill ${status.cls}">${status.label}</span>
+          <button class="btn-icon" onclick="removeJournalEntry(${entry.id})" title="Remove">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADVISORY / WEATHER
+// ═══════════════════════════════════════════════════════════
+
+function getCurrentSeason() {
+  const m = new Date().getMonth() + 1;
+  if (m >= 6 && m <= 9) return 'kiremt';
+  if (m >= 2 && m <= 5) return 'belg';
+  if (m === 9 && new Date().getDate() <= 10) return 'tsedey';
+  return 'bega';
+}
+
+function getEthMonth(gregMonth) {
+  const ethMap = {
+    1: 'Tir', 2: 'Yekatit', 3: 'Megabit', 4: 'Miazia',
+    5: 'Ginbot', 6: 'Sene', 7: 'Hamle', 8: 'Nehase',
+    9: 'Meskerem/Pagume', 10: 'Meskerem/Tikimt', 11: 'Hidar',
+    12: 'Tahsas'
+  };
+  return ethMap[gregMonth] || '';
+}
+
+function renderAdvisory() {
+  const today = new Date();
+  const season = getCurrentSeason();
+  const adv = SEASON_ADVISORY[season];
+  const gregMonthName = today.toLocaleDateString('en-US', { month: 'long' });
+  const ethMonth = getEthMonth(today.getMonth() + 1);
+
+  document.getElementById('w-season-label').textContent = adv.label;
+  document.getElementById('w-greg-month').textContent = gregMonthName + ' ' + today.getFullYear();
+  document.getElementById('w-eth-date').textContent = ethMonth + ' · Ethiopian Calendar';
+  document.getElementById('w-icon').textContent = adv.icon;
+
+  document.getElementById('w-tips').innerHTML = adv.tips.map(t => `
+    <div class="weather-tip">
+      <div class="weather-tip-title">${t.title}</div>
+      ${t.text}
+    </div>`).join('');
+
+  // Pests
+  document.getElementById('pest-list').innerHTML = PESTS.map(p => `
+    <div class="pest-card">
+      <div class="pest-header">
+        <span style="font-size:1.4rem">${p.emoji}</span>
+        <div>
+          <div class="pest-name">${p.name}</div>
+          <div class="pest-affect">Affects: ${p.affects}</div>
+        </div>
+        <div style="margin-left:auto"><span class="severity ${p.severity}">${p.severity}</span></div>
+      </div>
+      <ul class="pest-tips">
+        ${p.tips.map(t => `<li>${t}</li>`).join('')}
+      </ul>
+    </div>`).join('');
+
+  // Best practices
+  document.getElementById('best-practices').innerHTML = BEST_PRACTICES.map((p, i) => `
+    <div class="tip-row">
+      <div class="tip-num">${i + 1}</div>
+      <div class="tip-text"><strong>${p.title}:</strong> ${p.text}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MARKET
+// ═══════════════════════════════════════════════════════════
+
+function renderMarket() {
+  function row(item) {
+    const trendIcon = item.trend === 'up' ? '↑' : item.trend === 'down' ? '↓' : '→';
+    return `<div class="market-row">
+      <div class="market-crop">${item.emoji} ${item.name}</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="market-price">${item.price.toLocaleString()} <span class="market-unit">ETB/${item.unit}</span></span>
+        <span class="market-trend ${item.trend}">${trendIcon} ${item.change}</span>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('market-grains').innerHTML = MARKET_DATA.grains.map(row).join('');
+  document.getElementById('market-cash').innerHTML = MARKET_DATA.cash.map(row).join('');
+
+  // Populate calculator
+  const calcSel = document.getElementById('calc-crop');
+  calcSel.innerHTML = '<option value="">Select crop...</option>';
+  [...MARKET_DATA.grains, ...MARKET_DATA.cash].forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.key;
+    opt.dataset.price = item.price;
+    opt.dataset.unit = item.unit;
+    opt.textContent = `${item.emoji} ${item.name}`;
+    calcSel.appendChild(opt);
+  });
+}
+
+function calculateRevenue() {
+  const cropSel = document.getElementById('calc-crop');
+  const area = parseFloat(document.getElementById('calc-area').value);
+  const selected = cropSel.options[cropSel.selectedIndex];
+
+  if (!cropSel.value || !area) {
+    alert('Please select a crop and enter an area.');
+    return;
+  }
+
+  const price = parseFloat(selected.dataset.price);
+  const unit = selected.dataset.unit;
+  const cropData = CROPS.find(c => c.id === cropSel.value);
+  const yieldPerTimad = cropData ? cropData.yieldPerTimad : 8;
+  const totalYield = yieldPerTimad * area;
+  const totalRevenue = totalYield * price;
+
+  const result = document.getElementById('calc-result');
+  const isPerKg = unit === 'kg';
+  const adjustedRevenue = isPerKg ? totalYield * 100 * price : totalRevenue;
+
+  document.getElementById('calc-amount').textContent = `ETB ${Math.round(adjustedRevenue).toLocaleString()}`;
+  document.getElementById('calc-detail').textContent =
+    `Estimated from ${area} timad × ~${yieldPerTimad} quintals/timad = ${totalYield} quintals at ${price.toLocaleString()} ETB/${unit}. Prices are market estimates and vary by season and region.`;
+  result.classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+
+function init() {
+  renderCropGrid();
+  renderSeasonBar();
+  renderEthMonths();
+  renderJournal();
+  renderAdvisory();
+  renderMarket();
+  populateJournalCropSelect();
+
+  // Set today's date as default for journal
+  document.getElementById('j-date').value = new Date().toISOString().split('T')[0];
+
+  // Close suggestions on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-wrap')) {
+      document.getElementById('search-suggestions').classList.remove('show');
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
